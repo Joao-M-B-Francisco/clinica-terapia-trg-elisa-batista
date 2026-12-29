@@ -99,20 +99,6 @@ HTML semântico (`section`, `aria-labelledby`), foco visível, contraste pensado
 nos dois temas (claro/escuro via `prefers-color-scheme` e variáveis CSS) e
 layout mobile-first com alvos de toque grandes.
 
-## Como rodar / editar
-
-Não há build. Clone e abra o arquivo:
-
-```bash
-git clone https://github.com/Joao-M-B-Francisco/elisa-batista.git
-cd elisa-batista
-# abra index.html no navegador, ou sirva localmente:
-python3 -m http.server 8000
-```
-
-Publicar = commit na branch `main` (o GitHub Pages atualiza sozinho em
-1–2 minutos).
-
 ## Estrutura do repositório
 
 ```
