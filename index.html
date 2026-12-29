@@ -208,30 +208,39 @@ section{padding:52px 0 6px}
 }
 @media(min-width:860px){.what-grid{grid-template-columns:1.2fr .8fr;align-items:center}}
 
-/* protocols */
-.proto-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
-.proto-tab{
-  font:inherit;font-weight:700;font-size:15px;cursor:pointer;
-  background:var(--surface);color:var(--ink-soft);
-  border:1.5px solid var(--line);border-radius:999px;
-  padding:11px 18px;min-height:48px;display:inline-flex;align-items:center;gap:9px;
-  transition:background .15s,color .15s,border-color .15s;
+/* protocols — native expandable items, open right under each title */
+.proto-list{display:grid;gap:11px;margin-top:28px}
+.proto-item{
+  background:var(--surface);border:1.5px solid var(--line);
+  border-radius:20px;overflow:hidden;
 }
-.proto-tab .num{
-  width:24px;height:24px;border-radius:50%;flex:none;
+.proto-item[open]{border-color:var(--brand-2)}
+.proto-item summary{
+  cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;
+  display:flex;align-items:center;gap:13px;
+  padding:17px 20px;min-height:64px;
+  font-weight:800;font-size:17.5px;color:var(--ink);
+}
+.proto-item summary::-webkit-details-marker{display:none}
+.proto-item summary .num{
+  width:34px;height:34px;border-radius:50%;flex:none;
   background:var(--bg-soft);color:var(--brand);
-  display:grid;place-items:center;font-size:13px;font-weight:800;
+  display:grid;place-items:center;font-size:15px;font-weight:800;
 }
-.proto-tab[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-.proto-tab[aria-selected="true"] .num{background:rgba(255,255,255,.22);color:inherit}
-.proto-panel{
-  margin-top:16px;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--radius);padding:28px 24px;
+.proto-item[open] summary{background:var(--brand);color:var(--brand-ink)}
+.proto-item[open] summary .num{background:rgba(255,255,255,.22);color:inherit}
+.proto-item summary .proto-name{flex:1;line-height:1.3}
+.proto-item summary .chev{
+  flex:none;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:22px;font-weight:400;line-height:1;
+  color:var(--brand-2);transition:transform .2s ease;
 }
-.proto-panel h3{font-size:26px}
-.proto-panel .proto-kicker{color:var(--clay);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
-.proto-panel p{margin-top:12px;color:var(--ink-soft);font-size:17px;max-width:44em}
-.proto-progress{display:flex;gap:6px;margin-top:22px}
+.proto-item[open] summary .chev{color:inherit;transform:rotate(45deg)}
+.proto-body{padding:22px 20px 24px}
+.proto-body .proto-kicker{color:var(--clay);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.proto-body h3{font-size:24px}
+.proto-body p{margin-top:10px;color:var(--ink-soft);font-size:17px;max-width:44em}
+.proto-progress{display:flex;gap:6px;margin-top:20px}
 .proto-progress span{height:6px;flex:1;border-radius:99px;background:var(--line)}
 .proto-progress span.on{background:var(--brand-2)}
 .session-steps{display:grid;gap:14px;margin-top:26px}
@@ -249,7 +258,8 @@ section{padding:52px 0 6px}
 .step p{color:var(--ink-soft);font-size:15.5px}
 @media(min-width:860px){
   .session-steps{grid-template-columns:repeat(3,1fr)}
-  .proto-panel{padding:36px 40px}
+  .proto-body{padding:28px 32px 32px}
+  .proto-item summary{padding:19px 26px}
 }
 
 /* modalities */
@@ -553,25 +563,66 @@ footer a{color:var(--brand-2);font-weight:700;text-decoration:none}
         </p>
       </div>
 
-      <div class="proto-tabs" role="tablist" aria-label="Os cinco protocolos da TRG">
-        <button class="proto-tab" role="tab" id="tab-0" aria-selected="true" aria-controls="proto-panel" data-proto="0"><span class="num">1</span>Cronológico</button>
-        <button class="proto-tab" role="tab" id="tab-1" aria-selected="false" aria-controls="proto-panel" data-proto="1"><span class="num">2</span>Somático</button>
-        <button class="proto-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="proto-panel" data-proto="2"><span class="num">3</span>Temático</button>
-        <button class="proto-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="proto-panel" data-proto="3"><span class="num">4</span>Futuro</button>
-        <button class="proto-tab" role="tab" id="tab-4" aria-selected="false" aria-controls="proto-panel" data-proto="4"><span class="num">5</span>Potencialização</button>
-      </div>
+      <div class="proto-list">
+        <details class="proto-item" name="protocolos" open>
+          <summary><span class="num" aria-hidden="true">1</span><span class="proto-name">Cronológico</span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="proto-body">
+            <p class="proto-kicker">Etapa 1 de 5</p>
+            <h3>Cronológico — a sua história, em ordem</h3>
+            <p>Percorremos juntos a linha da sua vida, da infância até hoje, reprocessando os
+            acontecimentos que deixaram marcas emocionais. É aqui que a raiz de muitos
+            sofrimentos atuais aparece — e começa a perder a força.</p>
+            <div class="proto-progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </details>
 
-      <div class="proto-panel" id="proto-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-        <p class="proto-kicker" id="proto-kicker">Etapa 1 de 5</p>
-        <h3 id="proto-title">Cronológico — a sua história, em ordem</h3>
-        <p id="proto-text">
-          Percorremos juntos a linha da sua vida, da infância até hoje, reprocessando os
-          acontecimentos que deixaram marcas emocionais. É aqui que a raiz de muitos
-          sofrimentos atuais aparece — e começa a perder a força.
-        </p>
-        <div class="proto-progress" id="proto-progress" aria-hidden="true">
-          <span class="on"></span><span></span><span></span><span></span><span></span>
-        </div>
+        <details class="proto-item" name="protocolos">
+          <summary><span class="num" aria-hidden="true">2</span><span class="proto-name">Somático</span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="proto-body">
+            <p class="proto-kicker">Etapa 2 de 5</p>
+            <h3>Somático — o que o corpo guarda</h3>
+            <p>Emoções não processadas também moram no corpo: tensão constante, aperto no
+            peito, dores recorrentes sem explicação clara. Nesta etapa, trabalhamos as
+            sensações e reações físicas ligadas às suas emoções.</p>
+            <div class="proto-progress" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+          </div>
+        </details>
+
+        <details class="proto-item" name="protocolos">
+          <summary><span class="num" aria-hidden="true">3</span><span class="proto-name">Temático</span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="proto-body">
+            <p class="proto-kicker">Etapa 3 de 5</p>
+            <h3>Temático — os padrões que se repetem</h3>
+            <p>Rejeição, abandono, culpa, sensação de nunca ser suficiente… Aqui olhamos para
+            os temas que atravessam a sua história e fazem você reagir sempre do mesmo jeito,
+            mesmo quando não quer.</p>
+            <div class="proto-progress" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+          </div>
+        </details>
+
+        <details class="proto-item" name="protocolos">
+          <summary><span class="num" aria-hidden="true">4</span><span class="proto-name">Futuro</span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="proto-body">
+            <p class="proto-kicker">Etapa 4 de 5</p>
+            <h3>Futuro — paz com o que ainda vem</h3>
+            <p>Medo de decidir, de mudar, de uma conversa difícil, de algo dar errado. Nesta
+            etapa, reprocessamos as preocupações e os cenários que a mente cria sobre o
+            futuro, para você olhar para frente com mais leveza.</p>
+            <div class="proto-progress" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+          </div>
+        </details>
+
+        <details class="proto-item" name="protocolos">
+          <summary><span class="num" aria-hidden="true">5</span><span class="proto-name">Potencialização</span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="proto-body">
+            <p class="proto-kicker">Etapa 5 de 5</p>
+            <h3>Potencialização — fortalecer quem você é</h3>
+            <p>Para fechar o processo, consolidamos tudo o que foi trabalhado e fortalecemos
+            seus recursos internos: autoestima, confiança e a sensação de que você pode lidar
+            com a própria vida.</p>
+            <div class="proto-progress" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+          </div>
+        </details>
       </div>
 
       <div class="session-steps">
@@ -836,55 +887,6 @@ footer a{color:var(--brand-2);font-weight:700;text-decoration:none}
 <script>
 (function(){
   "use strict";
-
-  /* ----- Protocol explorer ----- */
-  var protocols = [
-    {
-      title: "Cronológico — a sua história, em ordem",
-      text: "Percorremos juntos a linha da sua vida, da infância até hoje, reprocessando os acontecimentos que deixaram marcas emocionais. É aqui que a raiz de muitos sofrimentos atuais aparece — e começa a perder a força."
-    },
-    {
-      title: "Somático — o que o corpo guarda",
-      text: "Emoções não processadas também moram no corpo: tensão constante, aperto no peito, dores recorrentes sem explicação clara. Nesta etapa, trabalhamos as sensações e reações físicas ligadas às suas emoções."
-    },
-    {
-      title: "Temático — os padrões que se repetem",
-      text: "Rejeição, abandono, culpa, sensação de nunca ser suficiente… Aqui olhamos para os temas que atravessam a sua história e fazem você reagir sempre do mesmo jeito, mesmo quando não quer."
-    },
-    {
-      title: "Futuro — paz com o que ainda vem",
-      text: "Medo de decidir, de mudar, de uma conversa difícil, de algo dar errado. Nesta etapa, reprocessamos as preocupações e os cenários que a mente cria sobre o futuro, para você olhar para frente com mais leveza."
-    },
-    {
-      title: "Potencialização — fortalecer quem você é",
-      text: "Para fechar o processo, consolidamos tudo o que foi trabalhado e fortalecemos seus recursos internos: autoestima, confiança e a sensação de que você pode lidar com a própria vida."
-    }
-  ];
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".proto-tab"));
-  var panel = document.getElementById("proto-panel");
-  var kicker = document.getElementById("proto-kicker");
-  var title = document.getElementById("proto-title");
-  var text = document.getElementById("proto-text");
-  var bars = Array.prototype.slice.call(document.querySelectorAll("#proto-progress span"));
-
-  function selectProto(i, focusPanel){
-    tabs.forEach(function(t, j){ t.setAttribute("aria-selected", j === i ? "true" : "false"); });
-    panel.setAttribute("aria-labelledby", "tab-" + i);
-    kicker.textContent = "Etapa " + (i + 1) + " de 5";
-    title.textContent = protocols[i].title;
-    text.textContent = protocols[i].text;
-    bars.forEach(function(b, j){ b.classList.toggle("on", j <= i); });
-    if (focusPanel) panel.focus({preventScroll:true});
-  }
-  tabs.forEach(function(tab, i){
-    tab.addEventListener("click", function(){ selectProto(i, false); });
-    tab.addEventListener("keydown", function(e){
-      var next = null;
-      if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
-      if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
-      if (next !== null){ e.preventDefault(); selectProto(next, false); tabs[next].focus(); }
-    });
-  });
 
   /* ----- WhatsApp message builder ----- */
   var WA = "https://wa.me/5535999042742";
