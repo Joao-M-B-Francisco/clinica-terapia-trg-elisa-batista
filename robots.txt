@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joao-m-b-francisco.github.io/clinica-terapia-trg-elisa-batista/sitemap.xml
