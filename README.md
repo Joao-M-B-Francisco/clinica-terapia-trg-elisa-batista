@@ -114,8 +114,7 @@ restante é a conta do GitHub — protegida com senha forte e 2FA.
 ├── index.html    # o site inteiro (HTML + CSS + JS embutidos)
 ├── robots.txt    # instruções para buscadores
 ├── sitemap.xml   # mapa do site para o Google
-├── README.md     # este arquivo (visão de portfólio)
-└── ESTUDO.md     # guia de estudo: como ler, explicar e reescrever o código
+└── README.md     # este arquivo (visão de portfólio)
 ```
 
 ## O que eu aprendi neste projeto
