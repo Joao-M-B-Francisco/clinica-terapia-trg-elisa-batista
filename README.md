@@ -1,10 +1,135 @@
-# Clínica de Terapia TRG — Elisa Batista
+# Elisa Batista — Site de Terapia TRG
 
-Site mobile-first da terapeuta Elisa Batista, de Poços de Caldas (MG).
+Site institucional **mobile-first** para a terapeuta Elisa Batista (TRG — Terapia de
+Reprocessamento Generativo), com atendimento **online para todo o Brasil** e
+**domiciliar em Poços de Caldas/MG** (ela vai até a casa do cliente).
 
-- Atendimento online para todo o Brasil
-- Atendimento presencial em Poços de Caldas
-- Contato e agendamento pelo WhatsApp: (35) 99904-2742
+🔗 **No ar:** https://joao-m-b-francisco.github.io/elisa-batista/
+📸 Instagram: [@elisa.terapeutatrg](https://instagram.com/elisa.terapeutatrg)
 
-O arquivo `index.html` contém a página completa, pronta para ser publicada
-(por exemplo, via GitHub Pages a partir da branch `main`).
+![HTML5](https://img.shields.io/badge/HTML5-sem%C3%A2ntico-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-vari%C3%A1veis%20%2B%20dark%20mode-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/deploy-GitHub%20Pages-222?logo=github)
+
+---
+
+## O problema
+
+A Elisa precisava de uma presença online que:
+
+1. Explicasse uma terapia **pouco conhecida** (TRG) para quem nunca ouviu falar dela;
+2. Convertesse visita em conversa — o canal de agendamento dela é o **WhatsApp**;
+3. Funcionasse bem no **celular**, que é de onde vem quase todo o tráfego de
+   Instagram e indicação;
+4. Custasse **zero** para manter no ar.
+
+## A solução
+
+Uma **página única estática** (`index.html`, ~1.200 linhas) com HTML, CSS e
+JavaScript embutidos, publicada no **GitHub Pages**. Sem framework, sem build,
+sem banco de dados, sem mensalidade.
+
+Estrutura da página (ordem pensada como um funil de confiança):
+
+| Seção | Papel |
+|---|---|
+| Hero | Promessa emocional + CTA direto pro WhatsApp |
+| "Quando o passado continua pesando" | Reconhecimento: a pessoa se vê no problema |
+| "Você não precisa conhecer a TRG" | Ponte em linguagem humana (ansiedade, medos, traumas) |
+| O que é a TRG | Explicação do método, sem jargão |
+| Os 5 protocolos | Como funciona, em itens expansíveis (acordeão nativo) |
+| Modalidades | Online (Brasil) × domiciliar (Poços de Caldas) |
+| Como começar | 3 passos + montador de mensagem do WhatsApp |
+| FAQ | Objeções respondidas (sigilo, preço, "preciso conhecer a TRG?") |
+| CTA final | Última chamada + Instagram |
+
+## Decisões técnicas — e por que não o outro caminho
+
+### 1. HTML/CSS/JS puro, sem framework
+**Por quê:** é uma página institucional de conteúdo fixo. React/Vue/Next
+trariam build, dependências e peso para resolver um problema que não existe
+aqui (não há estado complexo, login ou dados dinâmicos).
+**Trade-off aceito:** repetir trechos de HTML na mão (ex.: botões de WhatsApp)
+em troca de zero manutenção de dependências e carregamento instantâneo.
+
+### 2. Arquivo único (CSS e JS embutidos)
+**Por quê:** o GitHub Pages serve o arquivo como está; um único arquivo elimina
+requisições extras, simplifica o deploy (copiar 1 arquivo) e facilita estudar o
+código de ponta a ponta.
+**Trade-off aceito:** sem cache separado de CSS/JS — irrelevante numa página
+deste tamanho.
+
+### 3. GitHub Pages em vez de hospedagem paga / WordPress
+**Por quê:** custo zero, HTTPS automático, deploy = commit. WordPress exigiria
+hospedagem, atualizações e plugins para entregar a mesma página — e seria uma
+superfície de ataque a mais.
+**Trade-off aceito:** o endereço carrega o usuário do GitHub
+(`joao-m-b-francisco.github.io/elisa-batista`). Um domínio próprio pode ser
+ligado depois sem refazer nada.
+
+### 4. WhatsApp como único canal de conversão
+**Por quê:** é onde a Elisa já atende e onde o cliente brasileiro já está.
+Formulário com backend exigiria servidor, LGPD de dados de saúde e ainda
+criaria fricção. O **montador de mensagem** (a pessoa escolhe modalidade e
+assunto, o site monta o texto) reduz o "não sei o que escrever" — a maior
+barreira de um primeiro contato terapêutico.
+
+### 5. Acordeão com `<details>` nativo, não JavaScript
+**Por quê:** a primeira versão usava abas com JS e, no celular, o conteúdo
+trocava fora da tela — a própria Elisa reportou "não está abrindo". O
+`<details>/<summary>` abre no lugar, funciona sem JS, é acessível por teclado
+e leitores de tela entendem. **Lição: prefira o recurso nativo da plataforma
+antes de reinventar com script.**
+
+### 6. SEO em linguagem humana, não na sigla
+**Por quê:** ninguém pesquisa "terapia TRG" — a pessoa pesquisa pelo que sente:
+*"terapia para ansiedade em Poços de Caldas"*, *"terapeuta online"*. Título,
+descrição, FAQ e dados estruturados (JSON-LD de negócio local + FAQ) foram
+escritos nessa linguagem; a TRG aparece como o método, não como a porta de
+entrada. Sem promessas de cura — além de antiético, o Google penaliza
+alegações de saúde sem base.
+
+### 7. Sem preços na página
+**Decisão do cliente:** valores são conversados no WhatsApp, onde ela pode
+entender o caso antes. A página vende a conversa, não o pacote.
+
+### 8. Acessibilidade e temas
+HTML semântico (`section`, `aria-labelledby`), foco visível, contraste pensado
+nos dois temas (claro/escuro via `prefers-color-scheme` e variáveis CSS) e
+layout mobile-first com alvos de toque grandes.
+
+## Como rodar / editar
+
+Não há build. Clone e abra o arquivo:
+
+```bash
+git clone https://github.com/Joao-M-B-Francisco/elisa-batista.git
+cd elisa-batista
+# abra index.html no navegador, ou sirva localmente:
+python3 -m http.server 8000
+```
+
+Publicar = commit na branch `main` (o GitHub Pages atualiza sozinho em
+1–2 minutos).
+
+## Estrutura do repositório
+
+```
+├── index.html    # o site inteiro (HTML + CSS + JS embutidos)
+├── robots.txt    # instruções para buscadores
+├── sitemap.xml   # mapa do site para o Google
+├── README.md     # este arquivo (visão de portfólio)
+└── ESTUDO.md     # guia de estudo: como ler, explicar e reescrever o código
+```
+
+## O que eu aprendi neste projeto
+
+- **Feedback real > suposição:** o bug dos protocolos só apareceu quando a
+  cliente testou no celular dela.
+- **Conversão é fricção:** cada passo entre "quero ajuda" e a mensagem enviada
+  perde gente; o montador de mensagem existe para apagar passos.
+- **SEO é empatia com vocabulário:** escrever como o cliente pesquisa, não
+  como o profissional fala.
+- **Simplicidade é uma feature:** zero custo, zero dependência e zero
+  manutenção é a arquitetura certa para este tamanho de problema.
