@@ -99,6 +99,15 @@ HTML semântico (`section`, `aria-labelledby`), foco visível, contraste pensado
 nos dois temas (claro/escuro via `prefers-color-scheme` e variáveis CSS) e
 layout mobile-first com alvos de toque grandes.
 
+### 9. Segurança por simplicidade + CSP
+**Por quê:** site estático, sem banco de dados, sem formulário e sem coleta de
+dados — não há o que vazar nem servidor para invadir. Por cima disso, uma
+**Content-Security-Policy** no `<head>` só permite arquivos do próprio site e
+fontes do Google; o único script (montador de mensagem) é autorizado pela
+impressão digital (hash SHA-256), então qualquer script injetado é bloqueado
+pelo navegador. Links externos usam `rel="noreferrer"`. O elo mais fraco
+restante é a conta do GitHub — protegida com senha forte e 2FA.
+
 ## Estrutura do repositório
 
 ```
