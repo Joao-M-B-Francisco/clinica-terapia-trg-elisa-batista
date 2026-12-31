@@ -26,9 +26,10 @@ A Elisa precisava de uma presença online que:
 
 ## A solução
 
-Uma **página única estática** (`index.html`, ~1.200 linhas) com HTML, CSS e
-JavaScript embutidos, publicada no **GitHub Pages**. Sem framework, sem build,
-sem banco de dados, sem mensalidade.
+Uma **página estática** (`index.html`, ~1.250 linhas) com HTML, CSS e
+JavaScript embutidos, imagens otimizadas em `assets/` e uma página simples de
+privacidade (`privacidade.html`), publicada no **GitHub Pages**. Sem framework,
+sem build, sem banco de dados, sem mensalidade.
 
 Estrutura da página (ordem pensada como um funil de confiança):
 
@@ -51,12 +52,17 @@ Estrutura da página (ordem pensada como um funil de confiança):
 trariam build, dependências e peso para resolver um problema que não existe
 aqui (não há estado complexo, login ou dados dinâmicos).
 **Trade-off aceito:** repetir trechos de HTML na mão (ex.: botões de WhatsApp)
-em troca de zero manutenção de dependências e carregamento instantâneo.
+em troca de zero manutenção de dependências e carregamento leve
+(~110 KB na primeira tela, medido em 2026-12-31).
 
-### 2. Arquivo único (CSS e JS embutidos)
-**Por quê:** o GitHub Pages serve o arquivo como está; um único arquivo elimina
-requisições extras, simplifica o deploy (copiar 1 arquivo) e facilita estudar o
-código de ponta a ponta.
+### 2. CSS/JS embutidos, imagens em arquivos separados
+**Por quê:** CSS e JS embutidos eliminam requisições extras e facilitam estudar
+o código de ponta a ponta. As imagens, porém, vivem em `assets/` como arquivos
+WebP em vários tamanhos (`srcset`): embutidas em base64 dentro do HTML, elas
+pesavam 1,56 MB e o navegador baixava tudo de uma vez, mesmo as de baixo da
+dobra. Separadas, o celular baixa só o tamanho que cabe na tela dele e as
+demais esperam a rolagem (`loading="lazy"`). A página inicial caiu para
+~110 KB na primeira tela.
 **Trade-off aceito:** sem cache separado de CSS/JS — irrelevante numa página
 deste tamanho.
 
@@ -95,9 +101,11 @@ alegações de saúde sem base.
 entender o caso antes. A página vende a conversa, não o pacote.
 
 ### 8. Acessibilidade e temas
-HTML semântico (`section`, `aria-labelledby`), foco visível, contraste pensado
-nos dois temas (claro/escuro via `prefers-color-scheme` e variáveis CSS) e
-layout mobile-first com alvos de toque grandes.
+HTML semântico (`section`, `aria-labelledby`), link "pular para o conteúdo",
+foco visível para teclado, contraste mínimo de 4,5:1 nos textos e botões
+(verificado por cálculo nos dois temas, claro/escuro via
+`prefers-color-scheme` e variáveis CSS) e layout mobile-first com alvos de
+toque grandes.
 
 ### 9. Segurança por simplicidade + CSP
 **Por quê:** site estático, sem banco de dados, sem formulário e sem coleta de
@@ -111,10 +119,12 @@ restante é a conta do GitHub — protegida com senha forte e 2FA.
 ## Estrutura do repositório
 
 ```
-├── index.html    # o site inteiro (HTML + CSS + JS embutidos)
-├── robots.txt    # instruções para buscadores
-├── sitemap.xml   # mapa do site para o Google
-└── README.md     # este arquivo (visão de portfólio)
+├── index.html        # a página principal (HTML + CSS + JS embutidos)
+├── privacidade.html  # página simples de privacidade, sem script
+├── assets/           # imagens WebP em vários tamanhos, favicons e imagem de compartilhamento
+├── robots.txt        # instruções para buscadores
+├── sitemap.xml       # mapa do site para o Google
+└── README.md         # este arquivo (visão de portfólio)
 ```
 
 ## O que eu aprendi neste projeto
