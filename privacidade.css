@@ -1,0 +1,57 @@
+/*
+  ============================================================================
+  privacidade.css — aparência da página de privacidade (privacidade.html)
+  ============================================================================
+
+  PARA QUE SERVE
+  Só o visual da página de privacidade: mesmas cores e fontes da página
+  principal, em versão enxuta (é uma página de texto simples). Fica em
+  arquivo separado do style.css porque esta página usa pouquíssimas
+  regras — carregar o CSS inteiro da página principal aqui seria peso
+  à toa — e porque assim cada página se mexe sem risco de quebrar a outra.
+
+  O QUE USA
+  Variáveis de cor próprias (claro e escuro), combinando com as do
+  style.css. Fontes Lora e Figtree, carregadas pelo privacidade.html.
+
+  COMO EDITAR
+  Ajuste visual só aqui; texto fica no privacidade.html. Confira no
+  navegador (claro e escuro) antes de publicar (commit na main).
+
+  CUIDADOS
+  - CUIDADO: se a paleta principal mudar no style.css, ajuste as
+    variáveis daqui também, para as duas páginas continuarem combinando.
+  - Contraste mínimo de 4,5:1 nos textos: não clareie cor de texto sem
+    conferir.
+  ============================================================================
+*/
+/* CSS enxuto, só desta página, reaproveitando as cores do index.html
+     nas variáveis abaixo (claro e escuro). Se a paleta principal mudar,
+     ajuste aqui também para as duas páginas combinarem. */
+:root{
+  color-scheme: light dark;
+  --bg:#eef2ec; --surface:#fbfcf9; --ink:#1c332a; --ink-soft:#43584e;
+  --muted:#576a5f; --line:#d3ded0; --brand:#1e4d3a; --brand-2:#2c6b50;
+  --brand-ink:#ffffff; --clay:#9c4628;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10231b; --surface:#162e24; --ink:#e8f0e9; --ink-soft:#c2d2c6;
+    --muted:#93a89a; --line:#2c4a3a; --brand:#8fc3a8; --brand-2:#a8d2bc;
+    --brand-ink:#122a20; --clay:#eda27e;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65}
+.wrap{width:min(760px,100% - 40px);margin-inline:auto;padding:44px 0 64px}
+h1,h2{font-family:"Lora",Georgia,serif;font-weight:500;line-height:1.2}
+h1{font-size:clamp(30px,7vw,42px);margin:0 0 8px}
+h2{font-size:23px;margin:34px 0 8px}
+p{margin:0 0 14px;color:var(--ink-soft);font-size:17px}
+.tag{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin:0 0 10px}
+a{color:var(--brand-2);font-weight:700}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px;border-radius:6px}
+.voltar{display:inline-block;margin-top:36px;background:var(--brand);color:var(--brand-ink);
+  text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px;min-height:50px}
+.rodape{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14.5px}

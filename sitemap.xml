@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- sitemap.xml — mapa do site para o Google: lista as páginas que
+     existem, para ele encontrar e indexar tudo. Página nova no site =
+     entrada nova aqui. CUIDADO: as URLs são absolutas; se o endereço
+     mudar (domínio próprio ou repositório renomeado), troque todas,
+     e confira também index.html, privacidade.html e robots.txt. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://joao-m-b-francisco.github.io/elisa-batista/</loc>

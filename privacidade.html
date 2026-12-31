@@ -1,4 +1,38 @@
 <!doctype html>
+<!--
+  ============================================================================
+  privacidade.html — página de privacidade do site da Elisa Batista
+  ============================================================================
+
+  PARA QUE SERVE
+  Explicar, em linguagem simples, que o site não guarda dados de ninguém:
+  sem cadastro, sem login, sem cookies, sem rastreamento. O contato é
+  pelo WhatsApp, e a página avisa o papel do Google Fonts (recebe o IP
+  para entregar as fontes) e do GitHub Pages (hospedagem).
+
+  O QUE USA
+  Só as fontes do Google Fonts e os favicons de assets/. Nenhum script:
+  a CSP daqui é ainda mais fechada que a da página principal
+  (script-src 'none'). O visual fica em privacidade.css, nos mesmos tons
+  e fontes da página principal para a pessoa sentir que continua no
+  mesmo site.
+
+  COMO EDITAR
+  Texto neste arquivo, visual em privacidade.css; conferir no navegador
+  e publicar com commit na main (ver README.md). Se um dia o site passar a coletar qualquer
+  dado (formulário, analytics, checkout), esta página PRECISA ser
+  reescrita antes, contando a verdade nova.
+
+  CUIDADOS
+  - CUIDADO: se renomear o repositório ou ligar domínio próprio, atualize
+    o canonical daqui, as URLs do index.html, o sitemap.xml e o robots.txt.
+  - Não invente CNPJ, endereço ou credencial: o texto só afirma o que é
+    verdade hoje. Dúvida de privacidade vai direto para a Elisa no
+    WhatsApp (35) 99904-2742.
+  - Manter o link de volta para a página inicial (href="./") e o rodapé
+    com WhatsApp/Instagram iguais aos do index.html.
+  ============================================================================
+-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -8,7 +42,7 @@
   A CSP abaixo é ainda mais fechada que a da página principal:
   nada de script, nenhuma conexão de rede, só arquivos daqui e fontes do Google.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Privacidade | Elisa Batista — Terapia TRG</title>
@@ -20,37 +54,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400;1,500&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  color-scheme: light dark;
-  --bg:#eef2ec; --surface:#fbfcf9; --ink:#1c332a; --ink-soft:#43584e;
-  --muted:#576a5f; --line:#d3ded0; --brand:#1e4d3a; --brand-2:#2c6b50;
-  --brand-ink:#ffffff; --clay:#9c4628;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#10231b; --surface:#162e24; --ink:#e8f0e9; --ink-soft:#c2d2c6;
-    --muted:#93a89a; --line:#2c4a3a; --brand:#8fc3a8; --brand-2:#a8d2bc;
-    --brand-ink:#122a20; --clay:#eda27e;
-  }
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  background:var(--bg);color:var(--ink);line-height:1.65}
-.wrap{width:min(760px,100% - 40px);margin-inline:auto;padding:44px 0 64px}
-h1,h2{font-family:"Lora",Georgia,serif;font-weight:500;line-height:1.2}
-h1{font-size:clamp(30px,7vw,42px);margin:0 0 8px}
-h2{font-size:23px;margin:34px 0 8px}
-p{margin:0 0 14px;color:var(--ink-soft);font-size:17px}
-.tag{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin:0 0 10px}
-a{color:var(--brand-2);font-weight:700}
-:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px;border-radius:6px}
-.voltar{display:inline-block;margin-top:36px;background:var(--brand);color:var(--brand-ink);
-  text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px;min-height:50px}
-.rodape{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14.5px}
-</style>
+<!-- Visual desta página: arquivo privacidade.css (enxuto, só dela). -->
+<link rel="stylesheet" href="privacidade.css">
 </head>
 <body>
+<!-- Conteúdo: um título, quatro explicações curtas e o botão de voltar.
+     Cada <h2> é uma pergunta que a pessoa faria: guarda algo meu?
+     tem cookie? para onde vai minha mensagem? quem mais vê isso? -->
 <main class="wrap">
   <p class="tag">Privacidade</p>
   <h1>Como este site trata seus dados</h1>

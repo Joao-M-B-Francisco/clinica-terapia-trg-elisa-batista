@@ -1,0 +1,467 @@
+/*
+  ============================================================================
+  style.css — aparência (visual) da página principal do site da Elisa Batista
+  ============================================================================
+
+  PARA QUE SERVE
+  Tudo o que é visual na página principal: cores, fontes aplicadas,
+  tamanhos, espaçamentos, botões, cartões, acordeões e o ajuste para cada
+  tamanho de tela (celular primeiro, depois telas maiores). Quem lê o
+  conteúdo é o index.html; quem faz o montador de mensagem funcionar é o
+  montador.js. Aqui é só "como aparece", nunca "o que está escrito".
+
+  O QUE USA
+  - Variáveis de cor no :root (claro) e no bloco
+    @media (prefers-color-scheme: dark) (escuro): mudar a paleta é trocar
+    o valor num lugar só.
+  - Fontes Lora e Figtree, carregadas pelo index.html via Google Fonts.
+  - Classes que o index.html aplica nos elementos (ex.: .hero, .btn-wa).
+    Se renomear uma classe aqui, renomeie lá também (e vice-versa).
+
+  COMO EDITAR
+  Mexa só neste arquivo para ajuste visual, abra o index.html no navegador
+  (celular e computador, claro e escuro) e confira antes de publicar.
+  Publicar = commit na branch main (ver README.md).
+
+  CUIDADOS — leia antes de mexer
+  - CUIDADO: os tons foram ajustados para contraste mínimo de 4,5:1
+    (texto legível para todo mundo). Se clarear cor de texto ou botão,
+    confira o contraste de novo.
+  - CUIDADO: o desenho é mobile-first: as regras de fora de @media valem
+    para o celular; @media (min-width: ...) só acrescenta para telas
+    maiores. Não inverta essa ordem.
+  - A página de privacidade tem o CSS dela (privacidade.css) com as
+    mesmas cores. Mudou a paleta aqui? Ajuste lá também.
+  ============================================================================
+*/
+/* ===== CSS da página principal (arquivo style.css) =====
+     Este arquivo guarda SÓ a aparência da página principal: cores, tamanhos,
+     espaçamentos e o comportamento em cada tamanho de tela. O conteúdo fica
+     no index.html e o comportamento (montador de mensagem) no montador.js.
+     Separado assim, dá para estudar e corrigir uma coisa de cada vez, sem
+     lutar com um arquivo gigante. O navegador baixa este arquivo uma vez e
+     guarda em cache para as próximas visitas.
+     As cores ficam em variáveis (--bg, --ink, --brand...): mudar a paleta
+     é trocar o valor num lugar só. Logo abaixo, o bloco
+     @media (prefers-color-scheme: dark) redefine as mesmas variáveis para
+     o tema escuro de quem usa o celular nesse modo.
+     CUIDADO: os tons foram ajustados para contraste mínimo de 4,5:1
+     (texto legível para todo mundo). Se clarear alguma cor de texto ou
+     botão, confira o contraste de novo. */
+:root{
+  color-scheme: light dark;
+  --bg:#eef2ec;
+  --bg-soft:#e3ebe0;
+  --surface:#fbfcf9;
+  --surface-2:#ffffff;
+  --ink:#1c332a;
+  --ink-soft:#43584e;
+  --muted:#576a5f; /* escurecido p/ contraste >= 4,5:1 no fundo sálvia */
+  --line:#d3ded0;
+  --brand:#1e4d3a;
+  --brand-2:#2c6b50;
+  --brand-ink:#ffffff;
+  --clay:#9c4628; /* terracota mais escura p/ contraste >= 4,5:1 */
+  --clay-soft:#f6e3d8;
+  --wa:#0f7a3d; /* verde WhatsApp mais escuro: texto branco passa de 4,5:1 */
+  --wa-dark:#0c6633;
+  --gold:#9c4628;
+  --shadow:0 18px 44px rgba(28,51,42,.15);
+  --radius:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10231b;
+    --bg-soft:#1b362a;
+    --surface:#162e24;
+    --surface-2:#1c382c;
+    --ink:#e8f0e9;
+    --ink-soft:#c2d2c6;
+    --muted:#93a89a;
+    --line:#2c4a3a;
+    --brand:#8fc3a8;
+    --brand-2:#a8d2bc;
+    --brand-ink:#122a20;
+    --clay:#eda27e;
+    --clay-soft:#3d2a20;
+    --shadow:0 18px 44px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  margin:0;
+  font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+img{max-width:100%;display:block}
+/* Acessibilidade: quem navega por teclado enxerga onde está (foco visível)
+   e pode pular direto para o conteúdo, sem passar pelo menu a cada visita. */
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px;border-radius:6px}
+.skip-link{
+  position:absolute;left:16px;top:-60px;z-index:100;
+  background:var(--brand);color:var(--brand-ink);font-weight:700;
+  padding:12px 20px;border-radius:999px;text-decoration:none;transition:top .15s ease;
+}
+.skip-link:focus{top:12px}
+a{color:inherit}
+h1,h2,h3{font-family:"Lora",Georgia,serif;font-weight:500;line-height:1.15;margin:0}
+p{margin:0}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Daqui para baixo, cada bloco de CSS cuida de uma parte da página, na
+   mesma ordem em que ela aparece na tela. O desenho é mobile-first:
+   primeiro o celular (uma coluna), e os @media (min-width: ...) vão
+   abrindo colunas conforme a tela cresce. */
+
+/* ---------- barra do topo ---------- */
+/* position:sticky = a barra gruda no topo ao rolar, com o botão de
+   agendar sempre à mão. No celular o menu some (só marca + botão);
+   a partir de 860px ele aparece. */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:44px}
+.brand-mark{
+  width:42px;height:42px;flex:none;border-radius:50%;
+  background:var(--brand);color:var(--brand-ink);
+  display:grid;place-items:center;
+}
+.brand-mark svg{width:28px;height:28px;color:#f6e3d8}
+.brand-name{font-family:"Lora",serif;font-size:18px;font-weight:600;line-height:1.15}
+.brand-sub{font-size:11px;font-weight:700;color:var(--clay);letter-spacing:.14em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+.brand-name{white-space:nowrap}
+@media(max-width:479px){.brand-city{display:none}}
+.topnav{display:none;margin-left:auto;gap:6px}
+.topnav a{
+  text-decoration:none;font-weight:600;font-size:15px;color:var(--ink-soft);
+  padding:10px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
+}
+.topnav a:hover{background:var(--bg-soft);color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  text-decoration:none;font-weight:700;font-size:16px;line-height:1.25;
+  border-radius:999px;padding:14px 24px;min-height:52px;border:2px solid transparent;
+  cursor:pointer;text-align:center;transition:transform .15s ease,background .15s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn svg{width:21px;height:21px;flex:none}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(15,122,61,.32)}
+.btn-wa:hover{background:var(--wa-dark)}
+.btn-ghost{background:transparent;border-color:var(--brand);color:var(--brand)}
+.btn-ghost:hover{background:var(--bg-soft)}
+.btn-top{margin-left:auto;padding:10px 16px;min-height:46px;font-size:14.5px;white-space:nowrap;flex:none}
+@media(min-width:860px){
+  .topnav{display:flex}
+  .btn-top{margin-left:8px}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:38px 0 8px}
+.hero-grid{display:grid;gap:30px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--clay-soft);color:var(--clay);
+  font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px;
+}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--wa);flex:none}
+.hero h1{font-size:clamp(36px,9.5vw,62px);letter-spacing:-.01em;margin-top:18px}
+.hero h1 em{font-style:italic;color:var(--brand-2)}
+.hero-lead{margin-top:18px;font-size:18.5px;color:var(--ink-soft);max-width:34em}
+.hero-lead strong{color:var(--ink)}
+.hero-ctas{display:grid;gap:12px;margin-top:26px}
+.hero-ctas .btn{width:100%}
+.hero-note{margin-top:14px;font-size:14.5px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.hero-note svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--brand-2)}
+.hero-media{position:relative}
+.hero-media img{
+  width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
+  border-radius:28px;box-shadow:var(--shadow);
+}
+.hero-card{
+  position:absolute;left:14px;right:14px;bottom:14px;
+  background:color-mix(in srgb,var(--surface-2) 94%,transparent);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:18px;padding:14px 16px;
+  display:flex;gap:12px;align-items:center;
+}
+.hero-card svg{width:30px;height:30px;color:var(--brand-2);flex:none}
+.hero-card b{display:block;font-size:15.5px;line-height:1.3}
+.hero-card span{font-size:13.5px;color:var(--muted);line-height:1.35;display:block}
+.trust{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px;
+}
+.trust div{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:13px 15px;font-size:14.5px;font-weight:600;line-height:1.35;
+  display:flex;gap:10px;align-items:center;
+}
+.trust svg{width:21px;height:21px;color:var(--brand-2);flex:none}
+@media(min-width:640px){
+  .hero-ctas{grid-template-columns:auto auto;justify-content:start}
+  .hero-ctas .btn{width:auto}
+  .trust{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:980px){
+  .hero{padding:64px 0 20px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:56px}
+  .hero-media img{aspect-ratio:5/4.4}
+  .trust{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- seções ---------- */
+section{padding:52px 0 6px}
+.sec-head{max-width:42em}
+.sec-tag{
+  font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);
+}
+.sec-head h2{font-size:clamp(28px,7vw,42px);margin-top:10px}
+.sec-head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
+@media(min-width:980px){section{padding:84px 0 10px}}
+
+/* reconhecimento: "você se reconhece?" */
+.recog{background:var(--brand);color:#eef2ec;border-radius:32px;padding:34px 24px;margin-top:10px}
+@media (prefers-color-scheme: dark){.recog{background:#245c46}}
+.recog h2{font-size:clamp(27px,7vw,40px);color:#fff}
+.recog .sec-tag{color:#f0c9b4}
+.recog p.lead{margin-top:14px;color:#d8e4d8;font-size:17px;max-width:40em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding:0;list-style:none}
+.chips li{
+  border:1.5px solid rgba(255,255,255,.35);border-radius:999px;
+  padding:9px 16px;font-weight:600;font-size:15px;line-height:1.3;
+}
+.recog .closing{margin-top:26px;font-family:"Lora",serif;font-style:italic;font-size:19px;color:#fff;max-width:34em}
+.recog .btn{margin-top:22px}
+@media(min-width:860px){.recog{padding:56px 52px}}
+
+/* sentimentos primeiro: as palavras que a pessoa realmente pesquisa */
+.feel-list{margin-top:30px;border-top:1px solid var(--line)}
+.feel-row{padding:24px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.feel-row h3{font-size:23px}
+.feel-row p{color:var(--ink-soft);font-size:16.5px;max-width:46em}
+.feel-row strong{color:var(--ink)}
+@media(min-width:860px){
+  .feel-row{grid-template-columns:.85fr 1.4fr;gap:36px;padding:30px 0}
+}
+
+/* o que é a TRG */
+.what-grid{display:grid;gap:26px;margin-top:28px}
+.what-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;
+}
+.what-card h3{font-size:22px;margin-bottom:10px}
+.what-card p{color:var(--ink-soft);font-size:16.5px}
+.what-card p + p{margin-top:12px}
+.quote{
+  font-family:"Lora",serif;font-style:italic;font-size:clamp(21px,5.4vw,27px);
+  line-height:1.4;color:var(--brand);padding:6px 0 6px 20px;
+  border-left:3px solid var(--clay);
+}
+@media(min-width:860px){.what-grid{grid-template-columns:1.2fr .8fr;align-items:center}}
+
+/* protocolos: itens expansíveis nativos, abrem logo abaixo do título */
+.proto-list{display:grid;gap:11px;margin-top:28px}
+.proto-item{
+  background:var(--surface);border:1.5px solid var(--line);
+  border-radius:20px;overflow:hidden;
+}
+.proto-item[open]{border-color:var(--brand-2)}
+.proto-item summary{
+  cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;
+  display:flex;align-items:center;gap:13px;
+  padding:17px 20px;min-height:64px;
+  font-weight:800;font-size:17.5px;color:var(--ink);
+}
+.proto-item summary::-webkit-details-marker{display:none}
+.proto-item summary .num{
+  width:34px;height:34px;border-radius:50%;flex:none;
+  background:var(--bg-soft);color:var(--brand);
+  display:grid;place-items:center;font-size:15px;font-weight:800;
+}
+.proto-item[open] summary{background:var(--brand);color:var(--brand-ink)}
+.proto-item[open] summary .num{background:rgba(255,255,255,.22);color:inherit}
+.proto-item summary .proto-name{flex:1;line-height:1.3}
+.proto-item summary .chev{
+  flex:none;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:22px;font-weight:400;line-height:1;
+  color:var(--brand-2);transition:transform .2s ease;
+}
+.proto-item[open] summary .chev{color:inherit;transform:rotate(45deg)}
+.proto-body{padding:22px 20px 24px}
+.proto-body .proto-kicker{color:var(--clay);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.proto-body h3{font-size:24px}
+.proto-body p{margin-top:10px;color:var(--ink-soft);font-size:17px;max-width:44em}
+.proto-progress{display:flex;gap:6px;margin-top:20px}
+.proto-progress span{height:6px;flex:1;border-radius:99px;background:var(--line)}
+.proto-progress span.on{background:var(--brand-2)}
+.session-steps{display:grid;gap:14px;margin-top:26px}
+.step{
+  display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:20px;
+}
+.step-n{
+  width:40px;height:40px;flex:none;border-radius:50%;
+  background:var(--clay-soft);color:var(--clay);
+  font-family:"Lora",serif;font-weight:600;font-size:18px;
+  display:grid;place-items:center;
+}
+.step h3{font-size:19px;margin-bottom:4px}
+.step p{color:var(--ink-soft);font-size:15.5px}
+@media(min-width:860px){
+  .session-steps{grid-template-columns:repeat(3,1fr)}
+  .proto-body{padding:28px 32px 32px}
+  .proto-item summary{padding:19px 26px}
+}
+
+/* modalidades: online e domiciliar */
+.mode-grid{display:grid;gap:20px;margin-top:30px}
+.mode{
+  background:var(--surface);border:1px solid var(--line);border-radius:28px;
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.mode img{width:100%;aspect-ratio:16/9.5;object-fit:cover}
+.mode-body{padding:26px 24px 28px;display:flex;flex-direction:column;flex:1}
+.mode-badge{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  background:var(--bg-soft);color:var(--brand);font-weight:800;font-size:13px;
+  letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px;
+}
+.mode-badge svg{width:16px;height:16px}
+.mode h3{font-size:27px;margin-top:14px}
+.mode p{margin-top:10px;color:var(--ink-soft);font-size:16.5px}
+.mode ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.mode li{display:flex;gap:10px;font-size:15.5px;font-weight:600;color:var(--ink-soft)}
+.mode li svg{width:20px;height:20px;flex:none;color:var(--wa);margin-top:2px}
+.mode .btn{margin-top:auto;padding-top:14px}
+.mode .btn-wrap{margin-top:24px}
+.mode .btn{width:100%}
+@media(min-width:860px){.mode-grid{grid-template-columns:1fr 1fr}}
+
+/* como começar */
+.start-grid{display:grid;gap:14px;margin-top:30px}
+.start-step{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;position:relative;
+}
+.start-step .big{
+  font-family:"Lora",serif;font-size:52px;line-height:1;color:var(--bg-soft);
+  -webkit-text-stroke:1.5px var(--brand-2);font-weight:600;
+}
+.start-step h3{font-size:21px;margin:12px 0 8px}
+.start-step p{color:var(--ink-soft);font-size:16px}
+@media(min-width:860px){.start-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* montador de mensagem do WhatsApp */
+.builder{
+  margin-top:34px;background:var(--surface);border:1px solid var(--line);
+  border-radius:28px;padding:28px 24px;box-shadow:var(--shadow);
+}
+.builder h3{font-size:25px}
+.builder > p{margin-top:10px;color:var(--ink-soft);font-size:16px}
+.builder label{display:block;font-weight:700;font-size:15px;margin:22px 0 9px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.seg button{
+  font:inherit;font-weight:700;font-size:15.5px;cursor:pointer;min-height:52px;
+  background:var(--bg);color:var(--ink-soft);border:1.5px solid var(--line);
+  border-radius:14px;padding:12px 10px;
+}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.builder select,.builder input[type="text"]{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);
+  background:var(--bg);border:1.5px solid var(--line);border-radius:14px;
+  padding:14px 16px;min-height:54px;
+}
+.preview{
+  margin-top:22px;background:var(--bg-soft);border-radius:16px;padding:16px 18px;
+  font-size:15.5px;color:var(--ink-soft);white-space:pre-wrap;line-height:1.55;
+}
+.preview b{color:var(--ink)}
+.builder .btn{width:100%;margin-top:18px}
+.builder small{display:block;margin-top:12px;color:var(--muted);font-size:13.5px;text-align:center}
+@media(min-width:860px){
+  .builder{padding:40px 44px}
+  .builder .btn{width:auto;padding-inline:36px}
+}
+
+/* FAQ */
+.faq{margin-top:28px;display:grid;gap:11px}
+.faq details{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+}
+.faq summary{
+  cursor:pointer;list-style:none;font-weight:700;font-size:17px;
+  padding:19px 22px;min-height:56px;display:flex;align-items:center;gap:14px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";margin-left:auto;font-size:26px;font-weight:400;color:var(--brand-2);
+  line-height:1;flex:none;transition:transform .2s;
+}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 22px 22px;color:var(--ink-soft);font-size:16px;max-width:46em}
+.faq .a a{color:var(--brand-2);font-weight:700}
+
+/* chamada final */
+.final{
+  margin:56px 0 0;background:var(--brand);border-radius:32px;color:#eef2ec;
+  padding:40px 26px;text-align:center;
+}
+@media (prefers-color-scheme: dark){.final{background:#245c46}}
+.final-lotus{width:52px;height:52px;color:#f0c9b4;margin:0 auto 18px}
+.final h2{color:#fff;font-size:clamp(29px,7.5vw,44px);max-width:16em;margin-inline:auto}
+.final p{margin:16px auto 0;color:#d8e4d8;font-size:17.5px;max-width:36em}
+.final .btn{margin-top:28px;font-size:17.5px;padding:17px 34px;width:100%}
+.final .phone{margin-top:16px;font-weight:700;color:#fff;font-size:16px}
+.final .phone a{text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.5);padding-bottom:2px}
+@media(min-width:640px){.final .btn{width:auto}}
+@media(min-width:860px){.final{padding:64px 48px}}
+
+/* rodapé */
+footer{padding:44px 0 30px;color:var(--muted);font-size:14.5px}
+.foot-grid{display:grid;gap:22px}
+.foot-brand{font-family:"Lora",serif;font-size:22px;color:var(--ink);font-weight:600;display:flex;align-items:center;gap:10px}
+.foot-brand svg{width:34px;height:34px;color:var(--gold);flex:none}
+footer a{color:var(--brand-2);font-weight:700;text-decoration:none}
+.disclaimer{
+  margin-top:26px;border-top:1px solid var(--line);padding-top:20px;
+  font-size:13.5px;line-height:1.65;max-width:60em;
+}
+@media(min-width:860px){.foot-grid{grid-template-columns:1.2fr .8fr}}
+
+/* botão flutuante do WhatsApp */
+.float-wa{
+  position:fixed;left:16px;right:16px;z-index:60;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:16.5px;
+  min-height:58px;border-radius:999px;padding:14px 22px;
+  box-shadow:0 14px 34px rgba(12,102,51,.42);
+}
+.float-wa svg{width:24px;height:24px;flex:none}
+.float-wa:active{transform:scale(.98)}
+@media(min-width:860px){
+  body{padding-bottom:0}
+  .float-wa{left:auto;right:26px;bottom:26px;padding:16px 28px}
+}
+
+/* ---------- utilitários (antes eram style= inline no HTML) ----------
+   Ficaram aqui para o HTML não carregar estilo solto e para a CSP poder
+   proibir estilo inline ('unsafe-inline' saiu do style-src). */
+.icones-ocultos{position:absolute} /* caixa dos ícones SVG reutilizáveis */
+.sem-margem{margin:0}
+.margem-topo-8{margin-top:8px}
+.margem-topo-22{margin-top:22px}
+.texto-tinta{color:var(--ink)}

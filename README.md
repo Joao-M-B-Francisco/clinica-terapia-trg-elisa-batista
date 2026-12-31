@@ -26,10 +26,12 @@ A Elisa precisava de uma presença online que:
 
 ## A solução
 
-Uma **página estática** (`index.html`, ~1.250 linhas) com HTML, CSS e
-JavaScript embutidos, imagens otimizadas em `assets/` e uma página simples de
-privacidade (`privacidade.html`), publicada no **GitHub Pages**. Sem framework,
-sem build, sem banco de dados, sem mensalidade.
+Um **site estático** com cada parte no seu arquivo — conteúdo em
+`index.html`, visual em `style.css`, comportamento (montador de mensagem) em
+`montador.js`, imagens otimizadas em `assets/` e uma página simples de
+privacidade (`privacidade.html` + `privacidade.css`) — publicado no
+**GitHub Pages**. Sem framework, sem build, sem banco de dados, sem
+mensalidade.
 
 Estrutura da página (ordem pensada como um funil de confiança):
 
@@ -55,16 +57,25 @@ aqui (não há estado complexo, login ou dados dinâmicos).
 em troca de zero manutenção de dependências e carregamento leve
 (~110 KB na primeira tela, medido em 2026-12-31).
 
-### 2. CSS/JS embutidos, imagens em arquivos separados
-**Por quê:** CSS e JS embutidos eliminam requisições extras e facilitam estudar
-o código de ponta a ponta. As imagens, porém, vivem em `assets/` como arquivos
-WebP em vários tamanhos (`srcset`): embutidas em base64 dentro do HTML, elas
-pesavam 1,56 MB e o navegador baixava tudo de uma vez, mesmo as de baixo da
-dobra. Separadas, o celular baixa só o tamanho que cabe na tela dele e as
-demais esperam a rolagem (`loading="lazy"`). A página inicial caiu para
-~110 KB na primeira tela.
-**Trade-off aceito:** sem cache separado de CSS/JS — irrelevante numa página
-deste tamanho.
+### 2. Um arquivo para cada coisa: HTML, CSS e JS separados
+**Por quê:** a primeira versão tinha CSS e JavaScript embutidos no
+`index.html`. Funcionava, mas o arquivo passava de 1.400 linhas e qualquer
+correção obrigava a caçar o trecho certo no meio de tudo — ruim para estudar
+e arriscado para manter. Separando, cada arquivo tem um trabalho só:
+`index.html` é o conteúdo, `style.css` é a aparência, `montador.js` é o
+comportamento. Problema visual se resolve no CSS sem tocar no texto;
+problema no montador se resolve no JS sem tocar no visual. A página de
+privacidade tem o CSS dela (`privacidade.css`, enxuto) em vez de carregar o
+CSS inteiro da página principal. As imagens seguem a mesma lógica em
+`assets/`, como arquivos WebP em vários tamanhos (`srcset`): embutidas em
+base64 dentro do HTML, elas pesavam 1,56 MB e o navegador baixava tudo de
+uma vez; separadas, o celular baixa só o tamanho que cabe na tela dele e as
+demais esperam a rolagem (`loading="lazy"`).
+**Trade-off aceito:** o navegador faz pedidos extras na primeira visita
+(um para o CSS, um para o JS). Em troca, ele guarda esses arquivos em
+cache para as próximas visitas, e a manutenção fica muito mais segura.
+Com tudo separado, a CSP também ficou mais apertada: nada de script ou
+estilo inline na página.
 
 ### 3. GitHub Pages em vez de hospedagem paga / WordPress
 **Por quê:** custo zero, HTTPS automático, deploy = commit. WordPress exigiria
@@ -110,17 +121,20 @@ toque grandes.
 ### 9. Segurança por simplicidade + CSP
 **Por quê:** site estático, sem banco de dados, sem formulário e sem coleta de
 dados — não há o que vazar nem servidor para invadir. Por cima disso, uma
-**Content-Security-Policy** no `<head>` só permite arquivos do próprio site e
-fontes do Google; o único script (montador de mensagem) é autorizado pela
-impressão digital (hash SHA-256), então qualquer script injetado é bloqueado
-pelo navegador. Links externos usam `rel="noreferrer"`. O elo mais fraco
+**Content-Security-Policy** no `<head>` só permite arquivos do próprio site
+(CSS, JS e imagens) e fontes do Google; script e estilo embutidos na página
+são proibidos, então qualquer código injetado de fora é bloqueado pelo
+navegador. Links externos usam `rel="noreferrer"`. O elo mais fraco
 restante é a conta do GitHub — protegida com senha forte e 2FA.
 
 ## Estrutura do repositório
 
 ```
-├── index.html        # a página principal (HTML + CSS + JS embutidos)
+├── index.html        # página principal: só o conteúdo (texto e estrutura)
+├── style.css         # visual da página principal (cores, tamanhos, telas)
+├── montador.js       # comportamento: montador de mensagem do WhatsApp
 ├── privacidade.html  # página simples de privacidade, sem script
+├── privacidade.css   # visual enxuto da página de privacidade
 ├── assets/           # imagens WebP em vários tamanhos, favicons e imagem de compartilhamento
 ├── robots.txt        # instruções para buscadores
 ├── sitemap.xml       # mapa do site para o Google
@@ -137,3 +151,4 @@ restante é a conta do GitHub — protegida com senha forte e 2FA.
   como o profissional fala.
 - **Simplicidade é uma feature:** zero custo, zero dependência e zero
   manutenção é a arquitetura certa para este tamanho de problema.
+

@@ -1,3 +1,7 @@
+# robots.txt — recado para os buscadores (Google e outros).
+# "Allow: /" = pode ler o site inteiro. A linha Sitemap aponta o mapa
+# das páginas. CUIDADO: se o endereço do site mudar (domínio próprio ou
+# repositório renomeado), atualize a URL do sitemap aqui também.
 User-agent: *
 Allow: /
 
